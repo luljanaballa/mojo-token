@@ -143,8 +143,15 @@
       let events = [];
       for (let to = latest; to > floor && events.length < CONFIG.maxTransfers; to -= CONFIG.transferChunk) {
         const from = Math.max(floor, to - CONFIG.transferChunk + 1);
-        const chunk = await token.queryFilter(filter, from, to);
-        events = events.concat(chunk.reverse());
+        try {
+          const chunk = await token.queryFilter(filter, from, to);
+          events = events.concat(chunk.reverse());
+        } catch (err) {
+          // Public RPCs often keep logs for recent blocks only ("pruned history").
+          // Show what was found so far; the explorer link covers older history.
+          if (to === latest) throw err;
+          break;
+        }
       }
       events = events.slice(0, CONFIG.maxTransfers);
 
@@ -154,7 +161,8 @@
         const td = document.createElement("td");
         td.colSpan = 4;
         td.className = "muted";
-        td.textContent = "No transfers in recent blocks.";
+        td.textContent = "No transfers in the last few thousand blocks. ";
+        if (CONFIG.explorer) td.appendChild(explorerLink(`token/${CONFIG.address}`, "See the full history on Etherscan"));
         tr.appendChild(td);
         body.appendChild(tr);
         return;
@@ -168,6 +176,15 @@
           explorerLink(`tx/${e.transactionHash}`, short(e.transactionHash))
         ]));
       });
+      if (CONFIG.explorer) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = 4;
+        td.className = "tiny muted";
+        td.appendChild(explorerLink(`token/${CONFIG.address}`, "Full history on Etherscan →"));
+        tr.appendChild(td);
+        body.appendChild(tr);
+      }
     } catch (err) {
       body.replaceChildren(row(["Could not load transfers: " + friendlyError(err), "", "", ""], "muted"));
     }
