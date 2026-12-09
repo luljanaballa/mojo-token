@@ -1,10 +1,16 @@
-# Mojo (MOJO) – ERC-20 Token on Ethereum Sepolia
+# Mojo (MOJO) – Multi-Chain ERC-20 Token
 
-An ERC-20 token written in Solidity, tested with Hardhat and deployed to the **Ethereum Sepolia testnet**.
+An ERC-20 token written in Solidity, tested with Hardhat and deployed to **Ethereum Sepolia** and the Layer 2 test networks **Base Sepolia** and **Arbitrum Sepolia**.
 
-**Live contract:** [`0xa38e80F8DB85d154F5D9a041ad33043E8F7bC474`](https://sepolia.etherscan.io/token/0xa38e80F8DB85d154F5D9a041ad33043E8F7bC474)
+## Deployments
 
-> Educational project. Sepolia is a test network, so MOJO has no monetary value.
+| Network | Chain ID | Contract |
+|---|---|---|
+| Ethereum Sepolia | 11155111 | [`0xa38e80F8DB85d154F5D9a041ad33043E8F7bC474`](https://sepolia.etherscan.io/token/0xa38e80F8DB85d154F5D9a041ad33043E8F7bC474) |
+| Base Sepolia | 84532 | see `deployments/baseSepolia.json` |
+| Arbitrum Sepolia | 421614 | see `deployments/arbitrumSepolia.json` |
+
+> Educational project. These are test networks, so MOJO has no monetary value.
 
 ## Features
 
@@ -28,11 +34,13 @@ Solidity 0.8.24 · OpenZeppelin · Hardhat · ethers.js v6 · Mocha/Chai
 ```
 contracts/Mojo.sol         ERC-20 contract
 scripts/create-wallet.js   creates a testnet-only wallet and stores the key in .env
-scripts/deploy.js          deploys the contract and saves the address to deployments/
+scripts/deploy.js          deploys the contract and saves the address to deployments/<network>.json
+scripts/verify.js          publishes the source code on Etherscan / Basescan / Arbiscan and Sourcify
 scripts/info.js            shows token info and balances
 scripts/send.js            transfers MOJO
+scripts/explorers.js       block explorer and faucet links per network
 test/Mojo.test.js          unit tests
-deployments/sepolia.json   address of the live deployment
+deployments/               addresses of the live deployments
 ```
 
 ## Getting started
@@ -42,14 +50,28 @@ npm install
 npm test               # 7 passing tests
 ```
 
-### Deploy to Sepolia
+### Deploy
 
 ```bash
-npm run wallet         # creates a testnet wallet (key saved to .env, never committed)
-# fund the printed address with Sepolia ETH from a faucet
-npm run deploy
-npm run info
+npm run wallet           # creates a testnet wallet (key saved to .env, never committed)
+# fund the printed address with test ETH from a faucet on each network
+
+npm run deploy           # Ethereum Sepolia
+npm run deploy:base      # Base Sepolia
+npm run deploy:arbitrum  # Arbitrum Sepolia
+
+npm run info             # or info:base / info:arbitrum
 TO=0x... AMOUNT=100 npm run send
+```
+
+### Verify the source code
+
+Add `ETHERSCAN_API_KEY=...` to `.env` (one Etherscan API v2 key works for every network), then:
+
+```bash
+npm run verify:sepolia
+npm run verify:base
+npm run verify:arbitrum
 ```
 
 ## Tests

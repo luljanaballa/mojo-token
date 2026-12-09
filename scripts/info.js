@@ -4,7 +4,7 @@ const hre = require("hardhat");
 
 async function main() {
   const file = path.join(__dirname, "..", "deployments", `${hre.network.name}.json`);
-  if (!fs.existsSync(file)) throw new Error("Tokeni nuk eshte hedhur ende ne kete rrjet. Ekzekuto: npm run deploy");
+  if (!fs.existsSync(file)) throw new Error(`Tokeni nuk eshte hedhur ende ne ${hre.network.name}.`);
   const { address } = JSON.parse(fs.readFileSync(file, "utf8"));
   const [me] = await hre.ethers.getSigners();
   const mojo = await hre.ethers.getContractAt("Mojo", address);

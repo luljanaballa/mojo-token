@@ -1,6 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 const hre = require("hardhat");
+const { EXPLORERS, FAUCETS } = require("./explorers");
 
 async function main() {
   const [deployer] = await hre.ethers.getSigners();
@@ -14,7 +15,8 @@ async function main() {
   console.log(`ETH per tarifa: ${hre.ethers.formatEther(balance)}`);
 
   if (balance === 0n) {
-    throw new Error("Portofoli s'ka Sepolia ETH. Merr falas nga nje faucet (shih README) dhe provo prape.");
+    const faucet = FAUCETS[net] ? ` p.sh. ${FAUCETS[net]}` : "";
+    throw new Error(`Portofoli s'ka ETH ne ${net}. Merr falas nga nje faucet${faucet} dhe provo prape.`);
   }
 
   const Mojo = await hre.ethers.getContractFactory("Mojo");
@@ -27,8 +29,9 @@ async function main() {
   console.log("");
   console.log(`Mojo (MOJO) u hodh ne: ${address}`);
   console.log(`Furnizimi fillestar: ${hre.ethers.formatUnits(supply, 18)} MOJO`);
-  if (net === "sepolia") {
-    console.log(`Shihe ne Etherscan: https://sepolia.etherscan.io/token/${address}`);
+  if (EXPLORERS[net]) {
+    console.log(`Shihe ne explorer: ${EXPLORERS[net]}/token/${address}`);
+    console.log(`Verifikoje kodin: npm run verify:${net === "sepolia" ? "sepolia" : net === "baseSepolia" ? "base" : "arbitrum"}`);
   }
 
   const dir = path.join(__dirname, "..", "deployments");

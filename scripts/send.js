@@ -2,6 +2,7 @@
 const fs = require("fs");
 const path = require("path");
 const hre = require("hardhat");
+const { EXPLORERS } = require("./explorers");
 
 async function main() {
   const { TO, AMOUNT } = process.env;
@@ -9,7 +10,7 @@ async function main() {
   if (!AMOUNT || Number(AMOUNT) <= 0) throw new Error("Jep nje shume me te madhe se 0: AMOUNT=100");
 
   const file = path.join(__dirname, "..", "deployments", `${hre.network.name}.json`);
-  if (!fs.existsSync(file)) throw new Error("Tokeni nuk eshte hedhur ende. Ekzekuto: npm run deploy");
+  if (!fs.existsSync(file)) throw new Error(`Tokeni nuk eshte hedhur ende ne ${hre.network.name}.`);
   const { address } = JSON.parse(fs.readFileSync(file, "utf8"));
 
   const mojo = await hre.ethers.getContractAt("Mojo", address);
@@ -17,7 +18,7 @@ async function main() {
   console.log(`Po dergohen ${AMOUNT} MOJO te ${TO}...`);
   await tx.wait();
   console.log("U dergua.");
-  if (hre.network.name === "sepolia") console.log(`Transaksioni: https://sepolia.etherscan.io/tx/${tx.hash}`);
+  if (EXPLORERS[hre.network.name]) console.log(`Transaksioni: ${EXPLORERS[hre.network.name]}/tx/${tx.hash}`);
 }
 
 main().catch((e) => { console.error(e.message || e); process.exitCode = 1; });

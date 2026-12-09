@@ -1,4 +1,4 @@
-# Mojo (MOJO) - token ERC-20 ne Sepolia
+# Mojo (MOJO) - token ERC-20 ne Sepolia, Base dhe Arbitrum
 
 Token i vertete ERC-20 ne rrjetin e provave **Sepolia** te Ethereum-it.
 Funksionon si cdo monedhe kripto (adrese, transferta, Etherscan), por **nuk ka vlere monetare**.
@@ -57,11 +57,29 @@ Dergo MOJO dikujt:
 TO=0xAdresaEMarresit AMOUNT=100 npm run send
 ```
 
-### 7. (Opsionale) Verifiko kodin publikisht
+### 7. Verifiko kodin publikisht
+1. Krijo nje llogari falas te https://etherscan.io dhe merr nje **API Key** (My Account → API Keys).
+2. Shtoje ne `.env` si rresht te ri: `ETHERSCAN_API_KEY=celesi_yt`
+3. Ekzekuto:
 ```
-npx hardhat verify --network sepolia ADRESA_E_KONTRATES ADRESA_JOTE
+npm run verify:sepolia
 ```
-Keshtu kushdo e sheh kodin burimor te kontrates.
+Kontrata merr nje ✓ te gjelber ne Etherscan dhe kushdo e lexon kodin burimor. I njejti celes vlen edhe per Base dhe Arbitrum.
+
+### 7b. Hidhe ne rrjete te tjera testimi (Base Sepolia, Arbitrum Sepolia)
+I njejti portofol dhe i njejti kod. Te duhet vetem pak ETH testimi falas ne secilin rrjet:
+- Base Sepolia: https://www.alchemy.com/faucets/base-sepolia
+- Arbitrum Sepolia: https://www.alchemy.com/faucets/arbitrum-sepolia
+
+Pastaj:
+```
+npm run deploy:base
+npm run verify:base
+
+npm run deploy:arbitrum
+npm run verify:arbitrum
+```
+Adresat ruhen te `deployments/baseSepolia.json` dhe `deployments/arbitrumSepolia.json`.
 
 ### 8. (Opsionale) Shihe ne MetaMask
 Ne MetaMask zgjidh rrjetin Sepolia, pastaj **Import tokens** dhe ngjit adresen e kontrates.
