@@ -1,5 +1,9 @@
 # Mojo (MOJO) – Multi-Chain ERC-20 Token
 
+[![tests](https://github.com/luljanaballa/mojo-token/actions/workflows/test.yml/badge.svg)](https://github.com/luljanaballa/mojo-token/actions/workflows/test.yml)
+
+**Live web app:** https://luljanaballa.github.io/mojo-token/
+
 An ERC-20 token written in Solidity, tested with Hardhat and deployed to **Ethereum Sepolia** and the Layer 2 test networks **Base Sepolia** and **Arbitrum Sepolia**.
 
 ## Deployments
@@ -11,6 +15,26 @@ An ERC-20 token written in Solidity, tested with Hardhat and deployed to **Ether
 | Arbitrum Sepolia | 421614 | see `deployments/arbitrumSepolia.json` |
 
 > Educational project. These are test networks, so MOJO has no monetary value.
+
+## Web app
+
+A static web app in [`docs/`](docs/) (HTML, CSS and JavaScript with ethers.js v6, no build step), published with GitHub Pages:
+
+- reads total supply, maximum supply, owner and recent transfers from a public Sepolia RPC – no wallet needed
+- connects MetaMask (or any EIP-1193 wallet) and switches it to Sepolia
+- shows your balance and lets you **send** and **burn** MOJO
+- **mint** panel that only appears for the contract owner, with the 21M cap checked before sending
+- one-click **Add MOJO to MetaMask**
+- validates addresses and amounts before anything reaches the wallet, and works on phones
+
+To try it against a local chain:
+
+```bash
+npx hardhat node
+npm run deploy:local -- --network localhost
+# serve docs/ and open:
+# index.html?rpc=http://127.0.0.1:8545&chainId=31337&address=<local contract address>
+```
 
 ## Features
 
@@ -40,6 +64,8 @@ scripts/info.js            shows token info and balances
 scripts/send.js            transfers MOJO
 scripts/explorers.js       block explorer and faucet links per network
 test/Mojo.test.js          unit tests
+docs/                      web app (GitHub Pages)
+.github/workflows/         runs the tests on every push
 deployments/               addresses of the live deployments
 ```
 

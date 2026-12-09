@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mojo (MOJO) – ERC-20 token on Sepolia</title>
+  <meta name="description" content="Web app for the Mojo (MOJO) ERC-20 token on the Ethereum Sepolia testnet: check balances, send, burn and add MOJO to MetaMask.">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="logo.svg" alt="" width="36" height="36">
+      <div>
+        <strong>Mojo</strong> <span class="muted">MOJO</span>
+        <div class="tiny muted">ERC-20 · Ethereum Sepolia testnet</div>
+      </div>
+    </div>
+    <div class="wallet">
+      <span id="network" class="pill pill-muted">Not connected</span>
+      <button id="connect" class="btn btn-primary">Connect wallet</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Mojo token</h1>
+      <p class="lead">An ERC-20 token with a hard cap of 21 million, written in Solidity with OpenZeppelin and deployed to the Ethereum Sepolia test network.</p>
+      <div id="status" class="notice" hidden></div>
+    </section>
+
+    <section class="stats">
+      <div class="stat">
+        <span class="label">Total supply</span>
+        <span class="value" id="supply">–</span>
+        <div class="bar"><div class="bar-fill" id="supply-bar"></div></div>
+        <span class="tiny muted" id="supply-pct"></span>
+      </div>
+      <div class="stat">
+        <span class="label">Maximum supply</span>
+        <span class="value" id="max-supply">–</span>
+        <span class="tiny muted">enforced by the contract</span>
+      </div>
+      <div class="stat">
+        <span class="label">Your balance</span>
+        <span class="value" id="balance">–</span>
+        <span class="tiny muted" id="account">Connect a wallet to see it</span>
+      </div>
+    </section>
+
+    <section class="grid">
+      <form id="send-form" class="card">
+        <h2>Send MOJO</h2>
+        <label>Recipient address
+          <input id="send-to" placeholder="0x…" autocomplete="off" spellcheck="false" required>
+        </label>
+        <label>Amount
+          <input id="send-amount" type="number" min="0" step="any" placeholder="100" required>
+        </label>
+        <button class="btn btn-primary" type="submit" data-needs-wallet>Send</button>
+      </form>
+
+      <form id="burn-form" class="card">
+        <h2>Burn MOJO</h2>
+        <p class="tiny muted">Burning destroys tokens for good and lowers the total supply.</p>
+        <label>Amount
+          <input id="burn-amount" type="number" min="0" step="any" placeholder="10" required>
+        </label>
+        <button class="btn" type="submit" data-needs-wallet>Burn</button>
+      </form>
+
+      <form id="mint-form" class="card owner-only" hidden>
+        <h2>Mint MOJO <span class="pill">owner</span></h2>
+        <p class="tiny muted">Only the contract owner can create new tokens, and never beyond 21 million.</p>
+        <label>Recipient address
+          <input id="mint-to" placeholder="0x…" autocomplete="off" spellcheck="false" required>
+        </label>
+        <label>Amount
+          <input id="mint-amount" type="number" min="0" step="any" placeholder="1000" required>
+        </label>
+        <button class="btn" type="submit" data-needs-wallet>Mint</button>
+      </form>
+
+      <div class="card">
+        <h2>Contract</h2>
+        <dl class="details">
+          <dt>Address</dt><dd><a id="contract-link" target="_blank" rel="noopener"><code id="contract-address"></code></a></dd>
+          <dt>Owner</dt><dd><code id="owner">–</code></dd>
+          <dt>Decimals</dt><dd>18</dd>
+          <dt>Source</dt><dd><a href="https://github.com/luljanaballa/mojo-token" target="_blank" rel="noopener">github.com/luljanaballa/mojo-token</a></dd>
+        </dl>
+        <button id="watch" class="btn" type="button" data-needs-wallet>Add MOJO to MetaMask</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Recent transfers</h2>
+        <button id="refresh" class="btn btn-small" type="button">Refresh</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>From</th><th>To</th><th class="num">Amount</th><th>Transaction</th></tr></thead>
+          <tbody id="transfers"><tr><td colspan="4" class="muted">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="muted tiny">
+    Educational project by Luljana Balla. Sepolia is a test network: MOJO has no monetary value.
+  </footer>
+
+  <script src="ethers-6.17.0.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

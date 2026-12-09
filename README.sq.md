@@ -84,6 +84,13 @@ Adresat ruhen te `deployments/baseSepolia.json` dhe `deployments/arbitrumSepolia
 ### 8. (Opsionale) Shihe ne MetaMask
 Ne MetaMask zgjidh rrjetin Sepolia, pastaj **Import tokens** dhe ngjit adresen e kontrates.
 
+## Faqja web
+
+Faqja e token-it ndodhet te dosja `docs/` dhe publikohet me GitHub Pages:
+https://luljanaballa.github.io/mojo-token/
+
+Aty kushdo sheh furnizimin dhe transfertat e fundit. Me MetaMask mund te dergosh, te djegesh dhe ta shtosh MOJO ne portofol. Paneli "Mint" shfaqet vetem per pronarin.
+
 ## Struktura
 - `contracts/Mojo.sol` - kontrata e tokenit (OpenZeppelin ERC-20)
 - `scripts/create-wallet.js` - krijon portofolin e testnet-it
