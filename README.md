@@ -4,15 +4,15 @@
 
 **Live web app:** https://luljanaballa.github.io/mojo-token/
 
-An ERC-20 token written in Solidity, tested with Hardhat and deployed to **Ethereum Sepolia** and the Layer 2 test networks **Base Sepolia** and **Arbitrum Sepolia**.
+An ERC-20 token written in Solidity, tested with Hardhat and deployed to **Ethereum Sepolia**. The project is also configured for the Layer 2 test networks **Base Sepolia** and **Arbitrum Sepolia**.
 
 ## Deployments
 
 | Network | Chain ID | Contract |
 |---|---|---|
 | Ethereum Sepolia | 11155111 | [`0xa38e80F8DB85d154F5D9a041ad33043E8F7bC474`](https://sepolia.etherscan.io/token/0xa38e80F8DB85d154F5D9a041ad33043E8F7bC474) |
-| Base Sepolia | 84532 | see `deployments/baseSepolia.json` |
-| Arbitrum Sepolia | 421614 | see `deployments/arbitrumSepolia.json` |
+| Base Sepolia | 84532 | not deployed yet – `npm run deploy:base` |
+| Arbitrum Sepolia | 421614 | not deployed yet – `npm run deploy:arbitrum` |
 
 > Educational project. These are test networks, so MOJO has no monetary value.
 
@@ -66,7 +66,7 @@ scripts/explorers.js       block explorer and faucet links per network
 test/Mojo.test.js          unit tests
 docs/                      web app (GitHub Pages)
 .github/workflows/         runs the tests on every push
-deployments/               addresses of the live deployments
+deployments/               addresses of the live deployments (one JSON file per network)
 ```
 
 ## Getting started
