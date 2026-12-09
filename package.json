@@ -1,0 +1,25 @@
+{
+  "name": "mojo-token",
+  "version": "1.0.0",
+  "description": "Mojo (MOJO) - token ERC-20 ne Sepolia testnet",
+  "scripts": {
+    "wallet": "node scripts/create-wallet.js",
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy": "hardhat run scripts/deploy.js --network sepolia",
+    "deploy:local": "hardhat run scripts/deploy.js",
+    "info": "hardhat run scripts/info.js --network sepolia",
+    "send": "hardhat run scripts/send.js --network sepolia"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "hardhat": "^2.30.0"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.6.1",
+    "dotenv": "^18.0.10"
+  }
+}
